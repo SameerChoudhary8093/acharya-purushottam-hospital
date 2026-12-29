@@ -1,13 +1,29 @@
-# Acharya Purushottam Hospital & Medical College — Recruitment
+# APHMC · Hospital and medical college recruitment
 
-Single-page React/Vite recruitment site with the existing Express API, Supabase PostgreSQL and private Supabase Storage. Frontend and API remain one Vercel project. The additive recruitment schema migration was applied to the connected Supabase production project on 2026-10-23; no applicant records or resume objects were created or changed, and no deployment was performed.
+Recruitment portal for Acharya Purushottam Hospital & Medical College with category selection, application validation and private résumé uploads.
+
+[View the frontend demo](https://sameer-choudhary-portfolio.falcon-9489.chatgpt.site/aphmc/) · [Developer portfolio](https://tinyurl.com/sameerbuilds)
+
+[![APHMC · Hospital and medical college recruitment — View the frontend demo](docs/preview.jpg)](https://sameer-choudhary-portfolio.falcon-9489.chatgpt.site/aphmc/)
+
+The demo illustrates the careers interface. Use a local test environment for submissions and upload checks.
+
+## How applications move through the system
+
+| Layer | Responsibility |
+| --- | --- |
+| [React and Vite](src) | Show recruitment categories and collect the application and consent. |
+| [Express](server) | Validate application fields and check uploaded files before storage. |
+| [Supabase](supabase) | Store structured records in PostgreSQL and résumés in private storage. |
+
+Use Node.js 24 and a dedicated test project. The [recruitment notes](docs/recruitment-update.md) cover additional implementation details.
 
 ## Local setup
 
 1. Copy `.env.example` to `.env` and fill in server-side Supabase credentials. Never put a secret key in a `VITE_` variable.
-2. The connected production database already has `supabase/migrations/20261023_recruitment_categories.sql`. For any **other existing database**, review and run it in the Supabase SQL editor before using the updated submission endpoint. It adds category and consent fields, allows an omitted department, and reinforces resume privacy. Historical applications remain intact.
+2. For an existing test database, review and apply `supabase/migrations/20261023_recruitment_categories.sql` if needed in the Supabase SQL editor before using the updated submission endpoint. It adds category and consent fields, allows an omitted department, and reinforces resume privacy. Historical applications remain intact.
 3. For a **new database**, run `supabase/schema.sql`. `supabase/seed.sql` is deliberately a safe no-op: it creates no unverified vacancies or applicants. The migration can also be run after the schema.
-4. Run `npm install`, then `npm run dev`. Vite proxies `/api` to Express on port 5000. Use the URL printed by Vite if its default port is occupied.
+4. Run `npm ci`, then `npm run dev`. Vite proxies `/api` to Express on port 5000. Use the URL printed by Vite if its default port is occupied.
 
 Environment names and placeholders are documented in `.env.example`. `.env` and local environment files stay ignored. `SUPABASE_PUBLISHABLE_KEY` is only needed for the optional read-only privacy audit; the frontend does not access Supabase directly.
 
